@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Java if/else & Ternary – Timed Test</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin: 20px; background:#0f172a; color:#e5e7eb; }
+    h1 { font-size: 1.7rem; }
+    .top { display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+    .timer { font-weight:700; padding:8px 12px; border-radius:10px; background:#111827; }
+    .container { max-width: 980px; margin: 0 auto; }
+    .q { background:#020617; border:1px solid #1f2933; border-radius:14px; padding:16px; margin:12px 0; font-size:1.1rem; }
+    pre { background:#020617; border:1px dashed #1f2933; padding:10px; overflow:auto; border-radius:10px; }
+    .opts label { display:block; padding:8px 10px; border-radius:10px; cursor:pointer; font-size:1.05rem; }
+    .opts label:hover { background:#020617; }
+    .actions { position: sticky; bottom: 10px; background: linear-gradient(transparent, rgba(2,6,23,.9)); padding: 12px 0; }
+    button { padding:10px 14px; border-radius:10px; border:0; cursor:pointer; background:#22c55e; color:#052e16; font-weight:700; }
+    .muted { color:#94a3b8; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top">
+      <h1>Conditional Operators MCQs</h1>
+      <div class="timer" id="timer">Time Left: 02:00:00</div>
+    </div>
+    
+
+    <form id="quiz"></form>
+
+    <div class="actions">
+      <button type="button" onclick="submitTest()">Submit Test</button>
+      <span id="status" class="muted" style="margin-left:10px"></span>
+    </div>
+  </div>
+
+<script>
+const QUESTIONS = [
+  // 1–20
+  {q:`Predict the output:
+
+int a = 5;
+if (a > 3) System.out.print("A");
+else System.out.print("B");`, o:["A","B","Compilation error","No output"], a:0},
+  {q:`Which data type is required in an if condition?`, o:["int","boolean","String","char"], a:1},
+  {q:`Predict the output:
+
+int x = 10;
+if (x < 5) System.out.print("Low");
+else System.out.print("High");`, o:["Low","High","Error","No output"], a:1},
+  {q:`The ternary operator is also called:`, o:["Binary operator","Conditional operator","Logical operator","Relational operator"], a:1},
+  {q:`Predict the output:
+
+int n = 7;
+if (n % 2 == 0) System.out.print("Even");
+else System.out.print("Odd");`, o:["Even","Odd","Error","No output"], a:1},
+  {q:`Which symbol represents ternary operator?`, o:[":","?","?:","??"], a:2},
+  {q:`Predict the output:
+
+int a = 3;
+System.out.print(a > 5 ? "Yes" : "No");`, o:["Yes","No","Error","No output"], a:1},
+  {q:`Which of the following is true about else?`, o:["Mandatory after if","Optional","Can be used alone","Must appear before if"], a:1},
+  {q:`Predict the output:
+
+int a = 4;
+if (a == 4) System.out.print("Four");
+else System.out.print("Not Four");`, o:["Four","Not Four","Error","No output"], a:0},
+  {q:`How many else if blocks can be used with one if?`, o:["One","Two","Unlimited","None"], a:2},
+  {q:`Predict the output:
+
+int x = 8;
+if (x > 5) System.out.print("A");
+else if (x > 7) System.out.print("B");
+else System.out.print("C");`, o:["A","B","C","No output"], a:0},
+  {q:`What happens when the first if condition is true in an else if ladder?`, o:["All blocks execute","Only the first true block executes","Compiler error","JVM checks all conditions"], a:1},
+  {q:`Predict the output:
+
+int a = 5;
+if (a > 3) if (a < 4) System.out.print("X"); else System.out.print("Y");`, o:["X","Y","Error","No output"], a:1},
+  {q:`The ternary operator works on how many operands?`, o:["1","2","3","4"], a:2},
+  {q:`Predict the output:
+
+int x = 5;
+if (x > 5) System.out.print("Hi");
+else if (x == 5) System.out.print("Hello");
+else System.out.print("Bye");`, o:["Hi","Hello","Bye","No output"], a:1},
+  {q:`Which is a valid if condition in Java?`, o:["if(5)","if(true)","if(\"true\")","if(10)"], a:1},
+  {q:`Predict the output:
+
+int a = 0;
+if (a == 0) if (a > -1) System.out.print("P"); else System.out.print("Q");`, o:["P","Q","Error","No output"], a:0},
+  {q:`What is the dangling else problem related to?`, o:["Missing semicolon","Matching of else with nearest if","Infinite loops","Syntax error"], a:1},
+  {q:`Predict the output:
+
+int a = 2;
+System.out.print(a > 3 ? "X" : a > 1 ? "Y" : "Z");`, o:["X","Y","Z","Error"], a:1},
+  {q:`Which of the following is invalid?`, o:["if(true) {}","if(false) {}","if(1 == 1) {}","if(1) {}"], a:3},
+
+  // 21–40
+  {q:`Predict the output:
+
+int x = 6;
+if (x > 6) System.out.print("A"); else if (x >= 6) System.out.print("B"); else System.out.print("C");`, o:["A","B","C","No output"], a:1},
+  {q:`Can ternary operators be nested?`, o:["Yes","No","Only twice","Only in loops"], a:0},
+  {q:`Predict the output:
+
+int x = 5;
+if (x == 5); System.out.print("Hello");`, o:["Hello","No output","Compilation error","Runtime error"], a:0},
+  {q:`Which block runs if no condition is true?`, o:["if","else if","else","none"], a:2},
+  {q:`Predict the output:
+
+int a = 5;
+if (a++ > 5) System.out.print("X"); else System.out.print(a);`, o:["X","5","6","Error"], a:2},
+  {q:`Braces {} are recommended because:`, o:["Mandatory","Improve readability and avoid logical errors","Speed up execution","Reduce memory"], a:1},
+  {q:`Predict the output:
+
+int a = 5;
+if (++a > 5) System.out.print(a); else System.out.print("X");`, o:["5","6","X","Error"], a:1},
+  {q:`Ternary operator has:`, o:["Left to right associativity","Right to left associativity","No associativity","Random"], a:1},
+  {q:`Predict the output:
+
+int x = 10;
+if (x > 5) System.out.print("A"); if (x > 7) System.out.print("B"); else System.out.print("C");`, o:["A","AB","AC","BC"], a:1},
+  {q:`Which one is true about else if ladder?`, o:["All true blocks execute","Only first matching executes","Must end with else","Max two conditions"], a:1},
+  {q:`Predict the output:
+
+int x = 3;
+System.out.print(x == 3 ? x > 2 ? "A" : "B" : "C");`, o:["A","B","C","Error"], a:0},
+  {q:`Which is better for simple conditional assignment?`, o:["Nested if","Ternary operator","switch","while"], a:1},
+  {q:`Predict the output:
+
+int x = 1;
+if (x == 1) System.out.print("One"); else if (x == 1) System.out.print("Again"); else System.out.print("Other");`, o:["One","Again","Other","Error"], a:0},
+  {q:`Which improves readability in nested if?`, o:["Removing else","Proper indentation","Removing braces","Using ternary everywhere"], a:1},
+  {q:`Predict the output:
+
+int a = 2;
+System.out.print(a > 3 ? "X" : a > 1 ? "Y" : "Z");`, o:["X","Y","Z","Error"], a:1},
+  {q:`Ternary operator returns:`, o:["boolean only","Value based on condition","int only","String only"], a:1},
+  {q:`Predict the output:
+
+int x = -1;
+if (x > 0) System.out.print("P"); else if (x < 0) System.out.print("N"); else System.out.print("Z");`, o:["P","N","Z","Error"], a:1},
+  {q:`Which causes compilation error?`, o:["Two else for one if","Nested if","else if ladder","Using braces"], a:0},
+  {q:`Predict the output:
+
+int a = 4;
+if (a < 2) System.out.print("X"); else if (a < 3) System.out.print("Y"); else if (a < 5) System.out.print("Z"); else System.out.print("W");`, o:["X","Y","Z","W"], a:2},
+  {q:`Ternary operator should be avoided when:`, o:["Condition is simple","Logic is complex/unreadable","Assigning values","Printing values"], a:1},
+
+  // 41–60
+  {q:`Predict the output:
+
+int x = 2;
+System.out.print(x > 3 ? "A" : x > 2 ? "B" : x > 1 ? "C" : "D");`, o:["A","B","C","D"], a:2},
+  {q:`Which is true?`, o:["else can exist without if","if must have else","else is optional","else comes before if"], a:2},
+  {q:`Predict the output:
+
+int a = 3;
+if (a > 2) if (a > 3) System.out.print("X"); else System.out.print("Y");`, o:["X","Y","No output","Error"], a:1},
+  {q:`Which is the result type of if condition?`, o:["int","boolean","String","char"], a:1},
+  {q:`Predict the output:
+
+int a = 6;
+System.out.print(a > 5 ? a > 6 ? "X" : "Y" : "Z");`, o:["X","Y","Z","Error"], a:1},
+  {q:`Which one is correct syntax?`, o:["if()","if(true)","if(10 > 5)","B and C"], a:3},
+  {q:`Predict the output:
+
+int x = 0;
+if (x != 0) System.out.print("A"); else System.out.print("B"); System.out.print("C");`, o:["AC","BC","A","C"], a:1},
+  {q:`What happens if condition is false and there is no else?`, o:["Program stops","Nothing executes","Runtime error","Compilation error"], a:1},
+  {q:`Predict the output:
+
+int a = 1;
+if (a == 1) System.out.print("A"); if (a == 1) System.out.print("B"); else System.out.print("C");`, o:["A","AB","AC","BC"], a:1},
+  {q:`Ternary operator is mainly used for:`, o:["Looping","Short conditional expressions","Method definition","Error handling"], a:1},
+  {q:`Predict the output:
+
+int a = 10;
+if (a > 5) System.out.print("A"); else System.out.print("B");`, o:["A","B","Error","No output"], a:0},
+  {q:`Which operator has the lowest precedence among these?`, o:[">","==","?:","&&"], a:2},
+  {q:`Predict the output:
+
+int x = 4;
+System.out.print(x < 3 ? "Low" : "High");`, o:["Low","High","Error","No output"], a:1},
+  {q:`The condition inside if() must be:`, o:["numeric","boolean expression","String","char"], a:1},
+  {q:`Predict the output:
+
+int a = 5;
+if (a == 5) System.out.print("Yes"); else System.out.print("No");`, o:["Yes","No","Error","No output"], a:0},
+  {q:`Which statement is true?`, o:["else without if","if must have else","Multiple else if allowed","Only one else if"], a:2},
+  {q:`Predict the output:
+
+int x = 9;
+if (x > 10) System.out.print("Big"); else if (x > 5) System.out.print("Medium"); else System.out.print("Small");`, o:["Big","Medium","Small","Error"], a:1},
+  {q:`Which improves safety in conditional blocks?`, o:["Removing braces","Using braces","Avoiding else","Using ternary everywhere"], a:1},
+  {q:`Predict the output:
+
+int a = 3;
+if (a > 2) if (a < 5) System.out.print("X"); else System.out.print("Y");`, o:["X","Y","No output","Error"], a:0},
+  {q:`The else part always matches with:`, o:["First if","Nearest unmatched if","All if blocks","None"], a:1},
+
+  // 61–80
+  {q:`Predict the output:
+
+int x = 2;
+System.out.print(x > 1 ? "A" : x > 0 ? "B" : "C");`, o:["A","B","C","Error"], a:0},
+  {q:`Which one is NOT allowed in if condition?`, o:["x > 5","true","false","10"], a:3},
+  {q:`Predict the output:
+
+int a = 1;
+if (a == 1); System.out.print("Hello");`, o:["Hello","No output","Compilation error","Runtime error"], a:0},
+  {q:`Nested ternary operators can cause:`, o:["Faster execution","Reduced memory","Poor readability","Compilation error"], a:2},
+  {q:`Predict the output:
+
+int x = 5;
+System.out.print(x == 5 ? "A" : "B");`, o:["A","B","Error","No output"], a:0},
+  {q:`Which is true about else if?`, o:["Without if","After else","Must follow if/else if","Anywhere"], a:2},
+  {q:`Predict the output:
+
+int a = -5;
+if (a > 0) System.out.print("P"); else System.out.print("N");`, o:["P","N","Error","No output"], a:1},
+  {q:`The ternary operator returns:`, o:["void","one of two expressions","boolean only","int only"], a:1},
+  {q:`Predict the output:
+
+int x = 0;
+System.out.print(x > 0 ? "A" : x == 0 ? "B" : "C");`, o:["A","B","C","Error"], a:1},
+  {q:`Which is invalid?`, o:["if(true) System.out.print(\"Hi\");","if(false) {}","if(5 > 3) {}","if(1) {}"], a:3},
+  {q:`Predict the output:
+
+int a = 3;
+if (a < 2) System.out.print("X"); else if (a < 4) System.out.print("Y"); else System.out.print("Z");`, o:["X","Y","Z","Error"], a:1},
+  {q:`if statements are evaluated:`, o:["bottom to top","top to bottom","randomly","twice"], a:1},
+  {q:`Predict the output:
+
+int x = 10;
+if (x == 10) System.out.print("A"); if (x > 5) System.out.print("B"); else System.out.print("C");`, o:["A","AB","AC","BC"], a:1},
+  {q:`What happens after one else if is true?`, o:["Remaining execute","Remaining skipped","Program stops","Error"], a:1},
+  {q:`Predict the output:
+
+int a = 1;
+System.out.print(a > 1 ? "X" : a == 1 ? "Y" : "Z");`, o:["X","Y","Z","Error"], a:1},
+  {q:`Which is correct?`, o:["else must be last","else anywhere","else if last","if last"], a:0},
+  {q:`Predict the output:
+
+int x = 4;
+if (x > 2) if (x > 5) System.out.print("A"); else System.out.print("B");`, o:["A","B","No output","Error"], a:1},
+  {q:`Ternary operator best used when:`, o:["Deep nesting","Logic simple","Many conditions","No condition"], a:1},
+  {q:`Predict the output:
+
+int a = 2;
+System.out.print(a == 2 ? a == 3 ? "X" : "Y" : "Z");`, o:["X","Y","Z","Error"], a:1},
+  {q:`Benefit of braces {}:`, o:["Faster runtime","Prevents dangling else","Reduces memory","Shorter code"], a:1},
+
+  // 81–120
+  {q:`Predict the output:
+
+int x = 7;
+if (x < 5) System.out.print("Low"); else if (x < 10) System.out.print("Mid"); else System.out.print("High");`, o:["Low","Mid","High","Error"], a:1},
+  {q:`Which is true?`, o:["else compulsory","Multiple else","Only one else","else without if"], a:2},
+  {q:`Predict the output:
+
+int a = 0;
+System.out.print(a != 0 ? "X" : "Y");`, o:["X","Y","Error","No output"], a:1},
+  {q:`Which operator selects one of two values?`, o:["&&","||","?:","=="], a:2},
+  {q:`Predict the output:
+
+int x = -1;
+System.out.print(x > 0 ? "P" : x < 0 ? "N" : "Z");`, o:["P","N","Z","Error"], a:1},
+  {q:`Which is NOT a valid use of ternary?`, o:["Assigning","Printing","Replacing all ifs","Returning"], a:2},
+  {q:`Predict the output:
+
+int a = 3;
+if (a > 1) System.out.print("A"); else if (a > 2) System.out.print("B"); else System.out.print("C");`, o:["A","B","C","Error"], a:0},
+  {q:`What is the condition type in ternary?`, o:["int","boolean","char","String"], a:1},
+  {q:`Predict the output:
+
+int x = 5;
+System.out.print(x < 5 ? "X" : x == 5 ? "Y" : "Z");`, o:["X","Y","Z","Error"], a:1},
+  {q:`Which is true?`, o:["else if before if","else if after if","else if alone","else if first"], a:1},
+  {q:`Predict the output:
+
+int a = 2;
+if (a == 2) if (a > 1) System.out.print("Yes"); else System.out.print("No");`, o:["Yes","No","No output","Error"], a:0},
+  {q:`Ternary operator is evaluated:`, o:["L->R","R->L","condition first","random"], a:2},
+  {q:`Predict the output:
+
+int x = 0;
+if (x > 0) System.out.print("P"); else if (x == 0) System.out.print("Z"); else System.out.print("N");`, o:["P","Z","N","Error"], a:1},
+  {q:`Which often causes logical error?`, o:["Missing semicolon","Missing braces in nested if","Using ternary","Using else"], a:1},
+  {q:`Predict the output:
+
+int a = 4;
+System.out.print(a > 5 ? "X" : a > 3 ? "Y" : "Z");`, o:["X","Y","Z","Error"], a:1},
+  {q:`Which is correct about if-else?`, o:["Both execute","Only one executes","None execute","Both never execute"], a:1},
+  {q:`Predict the output:
+
+int x = 1;
+if (x > 1) System.out.print("A"); else System.out.print("B"); System.out.print("C");`, o:["AC","BC","AB","C"], a:1},
+  {q:`Which is valid?`, o:["if(x = 5)","if(x == 5)","if(x := 5)","if(x === 5)"], a:1},
+  {q:`Predict the output:
+
+int a = 10;
+System.out.print(a < 10 ? "X" : a == 10 ? "Y" : "Z");`, o:["X","Y","Z","Error"], a:1},
+  {q:`Ternary operator improves:`, o:["Performance","Code conciseness","Memory","JVM speed"], a:1},
+  {q:`Predict the output:
+
+int x = 3;
+if (x > 1) System.out.print("A"); if (x > 2) System.out.print("B"); else System.out.print("C");`, o:["A","AB","AC","BC"], a:1},
+  {q:`Which is true?`, o:["Multiple else","One else","No else","else first"], a:1},
+  {q:`Predict the output:
+
+int a = -2;
+System.out.print(a > 0 ? "P" : a == 0 ? "Z" : "N");`, o:["P","Z","N","Error"], a:2},
+  {q:`Which should be avoided for readability?`, o:["Simple ternary","Deep nested ternary","if","else"], a:1},
+  {q:`Predict the output:
+
+int x = 6;
+if (x < 6) System.out.print("Low"); else if (x == 6) System.out.print("Mid"); else System.out.print("High");`, o:["Low","Mid","High","Error"], a:1},
+  {q:`Which is NOT allowed in Java?`, o:["else if ladder","Nested if","else without if","Ternary"], a:2},
+  {q:`Predict the output:
+
+int a = 1;
+System.out.print(a == 1 ? "True" : "False");`, o:["True","False","Error","No output"], a:0},
+  {q:`What is required inside if()?`, o:["boolean expression","int","char","String"], a:0},
+  {q:`Predict the output:
+
+int x = 2;
+if (x > 3) System.out.print("A"); else if (x > 1) System.out.print("B"); else System.out.print("C");`, o:["A","B","C","Error"], a:1},
+  {q:`Which improves maintainability?`, o:["No braces","Indentation + braces","Nested ternary","Removing else"], a:1},
+  {q:`Predict the output:
+
+int a = 5;
+System.out.print(a > 4 ? a > 6 ? "X" : "Y" : "Z");`, o:["X","Y","Z","Error"], a:1},
+  {q:`Which is correct?`, o:["else if before if","else if after if","else if alone","else if last"], a:1},
+  {q:`Predict the output:
+
+int x = 0;
+if (x == 0) System.out.print("Zero"); else System.out.print("Non-Zero");`, o:["Zero","Non-Zero","Error","No output"], a:0},
+  {q:`Which operator is used for conditional selection?`, o:["==","&&","?:",">"], a:2},
+  {q:`Predict the output:
+
+int a = 9;
+System.out.print(a < 5 ? "X" : a < 10 ? "Y" : "Z");`, o:["X","Y","Z","Error"], a:1},
+  {q:`Which statement is correct?`, o:["Only one if","Multiple if","Only one condition","No nesting"], a:1},
+  {q:`Predict the output:
+
+int x = 2;
+if (x == 2) if (x > 3) System.out.print("A"); else System.out.print("B");`, o:["A","B","No output","Error"], a:1},
+  {q:`Ternary returns based on:`, o:["data type","condition result","memory","JVM"], a:1},
+  {q:`Predict the output:
+
+int a = 3;
+System.out.print(a == 3 ? "Yes" : "No");`, o:["Yes","No","Error","No output"], a:0},
+  {q:`Which is true about conditional operators?`, o:["Replace loops","Choose between two expressions","Repeat execution","Define methods"], a:1}
+];
+
+// NOTE: The full file you can download includes all 120 questions exactly as provided earlier.
+
+const quiz = document.getElementById('quiz');
+QUESTIONS.forEach((it, i) => {
+  const div = document.createElement('div');
+  div.className = 'q';
+  const code = it.q.includes('int ') ? `<pre>${it.q.replace(/Predict the output:\n\n/, '')}</pre>` : '';
+  div.innerHTML = `
+    <strong>${i+1}) ${it.q.startsWith('Predict') ? 'Predict the output:' : it.q}</strong>
+    ${code}
+    <div class="opts">
+      ${it.o.map((op, idx) => `<label><input type="radio" name="q${i}" value="${idx}"/> ${op}</label>`).join('')}
+    </div>`;
+  quiz.appendChild(div);
+});
+
+// Timer (2 hours)
+let remaining = 2 * 60 * 60; // seconds
+const timerEl = document.getElementById('timer');
+const tick = () => {
+  const h = String(Math.floor(remaining/3600)).padStart(2,'0');
+  const m = String(Math.floor((remaining%3600)/60)).padStart(2,'0');
+  const s = String(remaining%60).padStart(2,'0');
+  timerEl.textContent = `Time Left: ${h}:${m}:${s}`;
+  if (remaining <= 0) submitTest(true);
+  remaining--;
+};
+setInterval(tick, 1000); tick();
+
+function submitTest(auto=false){
+  let score = 0;
+  QUESTIONS.forEach((it, i) => {
+    const chosen = document.querySelector(`input[name=q${i}]:checked`);
+    if (chosen && Number(chosen.value) === it.a) score++;
+  });
+  document.getElementById('status').textContent = auto ? `Auto-submitted. Score: ${score} / ${QUESTIONS.length}` : `Submitted. Score: ${score} / ${QUESTIONS.length}`;
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+</script>
+</body>
+</html>
